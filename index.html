@@ -251,7 +251,7 @@ button{font-family:var(--font);cursor:pointer;border:none;color:var(--ink)}
     <div class="sec">證書</div>
     <div class="certs" id="mCerts"></div>
     <button class="btn" id="go">開始營業</button>
-    <div class="ver">v2026.12.08 22:18</div>
+    <div class="ver">v2026.12.10 08:30</div>
   </div>
   <div class="card2 hidden" id="endCard">
     <h2>收攤了！</h2>
@@ -409,6 +409,8 @@ function saveSnd(){try{localStorage.setItem('takoyaki-snd',JSON.stringify(SND));
 let AC=null,MG=null,SG=null,NB=null,SZ=null;
 function ac(){
   try{
+    /* iOS：靜音鍵開著也能出聲 */
+    try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
     if(!AC){
       AC=new (window.AudioContext||window.webkitAudioContext)();
       MG=AC.createGain();MG.gain.value=0;MG.connect(AC.destination);
